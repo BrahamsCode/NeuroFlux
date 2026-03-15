@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧬 NEURO FLUX — Entrena tu memoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="neural-bg">
+<svg viewBox="0 0 500 800">
+  <defs><filter id="glow"><feGaussianBlur stdDeviation="2" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#glow)" stroke="rgba(139,92,246,0.15)" stroke-width="0.5" fill="none">
+    <circle cx="80" cy="120" r="3" fill="rgba(0,245,212,0.3)"/><circle cx="420" cy="200" r="2" fill="rgba(139,92,246,0.3)"/>
+    <circle cx="250" cy="400" r="3" fill="rgba(56,189,248,0.3)"/><circle cx="100" cy="600" r="2" fill="rgba(0,245,212,0.3)"/>
+    <circle cx="380" cy="700" r="3" fill="rgba(244,63,94,0.3)"/>
+    <line x1="80" y1="120" x2="250" y2="400"/><line x1="420" y1="200" x2="250" y2="400"/>
+    <line x1="250" y1="400" x2="100" y2="600"/><line x1="250" y1="400" x2="380" y2="700"/>
+    <line x1="80" y1="120" x2="420" y2="200"/><line x1="100" y1="600" x2="380" y2="700"/>
+  </g>
+</svg>
+</div>
+
+<div class="app">
+  <div class="hdr">
+    <div class="logo">NEURO FLUX</div>
+    <div class="hdr-r">
+      <div class="energy-pill" onclick="openShop()">⚡ <span id="energyV">5</span></div>
+      <div class="coin-pill" onclick="openShop()"><span>🪙</span><span class="coin-v" id="coinV">1000</span></div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="scrHome">
+    <div class="home">
+      <div class="brain-vis"><div class="brain-icon">🧬</div></div>
+      <div class="home-title">NEURO FLUX</div>
+      <div class="home-sub">Entrena tu cerebro. Mejora cada día.</div>
+
+      <div class="brain-score">
+        <div class="bs-circle" id="bsCircle" style="--bs-pct:0%">
+          <div class="bs-inner">
+            <div class="bs-num" id="bsNum">0</div>
+            <div class="bs-label">Neuro IQ</div>
+          </div>
+        </div>
+        <div class="bs-stats">
+          <div class="bs-stat"><div class="dot" style="background:var(--neon)"></div>Secuencia <span class="sv" id="bsSeq" style="color:var(--neon)">0</span></div>
+          <div class="bs-stat"><div class="dot" style="background:var(--violet)"></div>Números <span class="sv" id="bsNums" style="color:var(--violet)">0</span></div>
+          <div class="bs-stat"><div class="dot" style="background:var(--sky)"></div>Patrones <span class="sv" id="bsPat" style="color:var(--sky)">0</span></div>
+          <div class="bs-stat"><div class="dot" style="background:var(--rose)"></div>Pares <span class="sv" id="bsPair" style="color:var(--rose)">0</span></div>
+        </div>
+      </div>
+
+      <div class="modes">
+        <div class="modes-t">Elige tu entrenamiento</div>
+
+        <div class="mode-card" onclick="playMode('sequence')">
+          <div class="mode-icon">🔮</div>
+          <div class="mode-info">
+            <div class="mode-name">Secuencia Flash</div>
+            <div class="mode-desc">Recuerda y repite la secuencia de luces</div>
+            <div class="mode-meta">
+              <span class="mode-tag">⚡ 1 energía</span>
+              <span class="mode-tag lv" id="lvSeq">Nivel 1</span>
+            </div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </div>
+
+        <div class="mode-card" onclick="playMode('numbers')">
+          <div class="mode-icon">🔢</div>
+          <div class="mode-info">
+            <div class="mode-name">Números Fantasma</div>
+            <div class="mode-desc">Memoriza números cada vez más largos</div>
+            <div class="mode-meta">
+              <span class="mode-tag">⚡ 1 energía</span>
+              <span class="mode-tag lv" id="lvNums">Nivel 1</span>
+            </div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </div>
+
+        <div class="mode-card" onclick="playMode('pattern')">
+          <div class="mode-icon">🧩</div>
+          <div class="mode-info">
+            <div class="mode-name">Patrón Visual</div>
+            <div class="mode-desc">Recuerda las celdas iluminadas en la grilla</div>
+            <div class="mode-meta">
+              <span class="mode-tag">⚡ 1 energía</span>
+              <span class="mode-tag lv" id="lvPat">Nivel 1</span>
+            </div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </div>
+
+        <div class="mode-card" onclick="playMode('pairs')">
+          <div class="mode-icon">🃏</div>
+          <div class="mode-info">
+            <div class="mode-name">Pares Ocultos</div>
+            <div class="mode-desc">Encuentra todos los pares de emojis</div>
+            <div class="mode-meta">
+              <span class="mode-tag">⚡ 1 energía</span>
+              <span class="mode-tag lv" id="lvPair">Nivel 1</span>
+            </div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div class="screen" id="scrGame">
+    <div class="game-hdr">
+      <div class="game-mode-name" id="gModeName">Modo</div>
+      <div class="game-lv" id="gLevel">Nivel 1</div>
+    </div>
+    <div class="game-score">
+      <div class="gs-item"><div class="gs-v" id="gScore" style="color:var(--neon)">0</div><div class="gs-l">Puntos</div></div>
+      <div class="gs-item"><div class="gs-v" id="gRound" style="color:var(--violet)">1</div><div class="gs-l">Ronda</div></div>
+      <div class="gs-item"><div class="gs-v" id="gLives" style="color:var(--rose)">3</div><div class="gs-l">Vidas</div></div>
+    </div>
+    <div class="game-area" id="gameArea">
+      <div class="game-instruction" id="gInst">Preparando...</div>
+      <div id="gameContent"></div>
+      <button class="game-btn primary" id="gBtn" style="display:none" onclick="gameAction()">VERIFICAR</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="scrResult">
+    <div class="result-c">
+      <div class="res-emoji" id="rEmoji">🧬</div>
+      <div class="res-title" id="rTitle">Resultado</div>
+      <div class="res-sub" id="rSub">Detalles</div>
+      <div class="res-prize-box">
+        <div class="res-p-item"><div class="rv" id="rScore" style="color:var(--neon)">0</div><div class="rl">Puntos</div></div>
+        <div class="res-p-item"><div class="rv" id="rCoins" style="color:var(--gold)">0</div><div class="rl">Monedas</div></div>
+        <div class="res-p-item"><div class="rv" id="rRounds" style="color:var(--violet)">0</div><div class="rl">Rondas</div></div>
+      </div>
+      <div class="res-btns">
+        <button class="res-btn s" onclick="goHome()">🏠 Inicio</button>
+        <button class="res-btn p" onclick="replayMode()">⚡ Otra vez</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="overlay" id="shopOv">
+  <div class="modal">
+    <button class="modal-x" onclick="closeShop()">✕</button>
+    <div class="modal-t">🛒 TIENDA NEURO</div>
+    <div class="modal-s">Energía, monedas y potenciadores</div>
+
+    <div class="sh-section">
+      <div class="sh-section-t">⚡ Energía</div>
+      <div class="sh-it" onclick="buyEnergy(5,0.99)">
+        <div class="sh-l"><span class="sh-e">⚡</span><div><div class="sh-n">5 Energías</div><div class="sh-d">5 partidas más</div></div></div>
+        <div class="sh-p">S/ 0.99</div>
+      </div>
+      <div class="sh-it" onclick="buyEnergy(15,1.99)">
+        <div class="sh-l"><span class="sh-e">🔋</span><div><div class="sh-n">15 Energías</div><div class="sh-d">15 partidas más</div></div></div>
+        <div class="sh-p"><span class="sh-badge">POPULAR</span>S/ 1.99</div>
+      </div>
+      <div class="sh-it" onclick="buyEnergy(999,4.99)">
+        <div class="sh-l"><span class="sh-e">♾️</span><div><div class="sh-n">Energía Ilimitada</div><div class="sh-d">24 horas sin límite</div></div></div>
+        <div class="sh-p">S/ 4.99</div>
+      </div>
+    </div>
+
+    <div class="sh-section">
+      <div class="sh-section-t">🪙 Monedas</div>
+      <div class="sh-it" onclick="buyCoins(500,0.99)">
+        <div class="sh-l"><span class="sh-e">🪙</span><div><div class="sh-n">500 monedas</div></div></div>
+        <div class="sh-p">S/ 0.99</div>
+      </div>
+      <div class="sh-it" onclick="buyCoins(2500,2.99)">
+        <div class="sh-l"><span class="sh-e">💰</span><div><div class="sh-n">2,500 monedas</div></div></div>
+        <div class="sh-p">S/ 2.99</div>
+      </div>
+      <div class="sh-it" onclick="buyCoins(8000,4.99)">
+        <div class="sh-l"><span class="sh-e">👑</span><div><div class="sh-n">8,000 monedas</div></div></div>
+        <div class="sh-p">S/ 4.99</div>
+      </div>
+    </div>
+
+    <div class="sh-section">
+      <div class="sh-section-t">🛡️ Potenciadores (con monedas)</div>
+      <div class="sh-it" onclick="buyPower('life',80)">
+        <div class="sh-l"><span class="sh-e">❤️</span><div><div class="sh-n">+1 Vida Extra</div><div class="sh-d">En la próxima partida</div></div></div>
+        <div class="sh-p" style="color:var(--gold)">80 🪙</div>
+      </div>
+      <div class="sh-it" onclick="buyPower('slow',120)">
+        <div class="sh-l"><span class="sh-e">🐌</span><div><div class="sh-n">Modo Lento</div><div class="sh-d">Secuencias más lentas</div></div></div>
+        <div class="sh-p" style="color:var(--gold)">120 🪙</div>
+      </div>
+      <div class="sh-it" onclick="buyPower('peek',100)">
+        <div class="sh-l"><span class="sh-e">👁️</span><div><div class="sh-n">Vista Extra</div><div class="sh-d">Ve el patrón una vez más</div></div></div>
+        <div class="sh-p" style="color:var(--gold)">100 🪙</div>
+      </div>
+    </div>
+
+    <div class="sh-note">💡 Demo — integra Stripe/MercadoPago para pagos reales</div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
